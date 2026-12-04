@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from abc import ABCMeta, abstractmethod
-from typing import TYPE_CHECKING, Any, ClassVar, override
+from typing import TYPE_CHECKING, Any, override
 from urllib.parse import ParseResult, parse_qsl
 
 from singer_sdk import RESTStream
@@ -31,7 +31,7 @@ class BetterStackStream(RESTStream[ParseResult], metaclass=ABCMeta):
 
     records_jsonpath = "$.data[*]"  # Or override `parse_response`.
     next_page_token_jsonpath = "$.next_page"  # noqa: S105
-    primary_keys: ClassVar[list[str]] = ["id"]
+    primary_keys: list[str] | tuple[str, ...] = ("id",)
 
     @property
     @abstractmethod
