@@ -9,7 +9,7 @@
             "type": "python",
             "request": "launch",
             "cwd": "${workspaceFolder}",
-            "program": "tap_betterstack",
+            "program": "src/tap_betterstack",
             "justMyCode": false,
             "args": [
                 "--config",
